@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一筆畫</title>
-<meta name="claude:search" content="一筆畫益智遊戲：從任一個點出發，手指或滑鼠一路拖曳，把圖案的每條線都畫過剛好一次。每關一個不同圖案，從三角形、小屋、星星、花朵，到小貓、小熊、貓頭鷹、章魚、小幽靈、小狐狸、機器人等原創卡通角色，越後面圖案越複雜，畫過的線會變成彩虹色。也叫一筆劃、One Stroke、Euler path 謎題。">
+<meta name="claude:search" content="一筆畫益智遊戲：從任一個點出發，手指或滑鼠一路拖曳，把圖案的每條線都畫過剛好一次。每關一個不同圖案，從三角形、小屋、星星、花朵，到小貓、小熊、貓頭鷹、章魚、小幽靈、小狐狸、機器人等原創卡通角色，越後面圖案越複雜，畫過的線會變成彩虹色。有簡單模式，會標出起點並擋下會卡住的走法。也叫一筆劃、One Stroke、Euler path 謎題。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
 <style>
@@ -29,8 +29,9 @@ h1{margin:0;font:900 40px/1.05 "Noto Sans TC",sans-serif;text-shadow:0 3px 0 rgb
 #tip{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:500;font-size:15px;color:var(--mute);pointer-events:none}
 #prog{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
 #bar{height:100%;width:0;background:#fff;border-radius:99px;transition:width .2s}
-.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ctl button{min-height:50px;border-radius:16px;background:#fff;color:#1d1b26;font-weight:900;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#mode[aria-pressed=true]{background:#1d1b26;color:#fff}
+.ctl button{min-height:50px;border-radius:16px;background:#fff;color:#1d1b26;font-weight:900;font-size:16px;padding:0 4px;box-shadow:0 5px 0 rgba(0,0,0,.16)}
 .ctl button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
 #lvls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #lvls button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.28);color:#fff;font:800 17px "Baloo 2",sans-serif}
@@ -44,7 +45,7 @@ h1{margin:0;font:900 40px/1.05 "Noto Sans TC",sans-serif;text-shadow:0 3px 0 rgb
   </header>
   <div id="prog"><div id="bar"></div></div>
   <div id="board"><svg id="svg" viewBox="-6 -6 112 112" aria-label="遊戲畫板"></svg><div id="tip">從任一個點開始，按住拖曳把每條線都畫過一次</div></div>
-  <div class="ctl"><button id="undo">↶ 復原</button><button id="reset">重來</button><button id="hint">提示</button></div>
+  <div class="ctl"><button id="undo">↶ 復原</button><button id="reset">重來</button><button id="hint">提示</button><button id="mode" aria-pressed="true">簡單模式</button></div>
   <div id="lvls"></div>
 </main>
 
@@ -108,17 +109,17 @@ const LV=[
 LV.sort((a,b)=>a.e.split(' ').length-b.e.split(' ').length);
 /*L*/
 const $=id=>document.getElementById(id),svg=$('svg'),NS='http://www.w3.org/2000/svg';
-let li=0,P,E,adj,HR=8.5,path=[],used=new Set(),drag=false,ptr=null,hintE=null,hintN=null,done=[];
+let easy=true,warnE=null,wt=0,li=0,P,E,adj,HR=8.5,path=[],used=new Set(),drag=false,ptr=null,hintE=null,hintN=null,done=[];
 try{done=JSON.parse(localStorage.getItem('yibihua-done2')||'[]')}catch(_){}
-try{li=+localStorage.getItem('yibihua-lv2')||0}catch(_){}
+try{li=+localStorage.getItem('yibihua-lv2')||0;easy=localStorage.getItem('yibihua-easy')!=='0'}catch(_){}
 if(li>=LV.length)li=0;
 const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 let ac;
 function beep(i){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(i%12)/12);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(_){}}
-function load(i){li=i;const L=LV[i];P=L.p;E=L.e.split(' ').map(s=>s.split('-').map(Number));adj=P.map(()=>[]);E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});let md=99;P.forEach((p,i)=>P.forEach((q,j)=>{if(i<j)md=Math.min(md,Math.hypot(p[0]-q[0],p[1]-q[1]))}));HR=Math.min(8.5,md*.5);path=[];used=new Set();hintE=hintN=null;lastLen=0;
+function load(i){li=i;const L=LV[i];P=L.p;E=L.e.split(' ').map(s=>s.split('-').map(Number));adj=P.map(()=>[]);E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});let md=99;P.forEach((p,i)=>P.forEach((q,j)=>{if(i<j)md=Math.min(md,Math.hypot(p[0]-q[0],p[1]-q[1]))}));HR=Math.min(8.5,md*.5);path=[];used=new Set();hintE=hintN=warnE=null;clearTimeout(wt);lastLen=0;
 document.body.style.setProperty('--lv',L.c);document.documentElement.style.setProperty('--lv',L.c);
 $('lvname').textContent='第 '+(i+1)+' 關・'+L.n;try{localStorage.setItem('yibihua-lv2',i)}catch(_){}
-$('tip').textContent='從任一個點開始，按住拖曳把每條線都畫過一次';lvls();draw()}
+$('tip').textContent=easy?'從閃爍的點開始，按住拖曳把每條線都畫過一次':'從任一個點開始，按住拖曳把每條線都畫過一次';lvls();draw()}
 const cur=()=>path[path.length-1];
 const can=(a,b)=>adj[a].includes(b)&&!used.has(key(a,b));
 function color(i){return 'hsl('+((i*300/Math.max(E.length-1,1)+(li*37))%360)+' 95% 55%)'}
@@ -129,6 +130,7 @@ function draw(){
   let h=DEFS,g1='',g2='',g3='',g4='',g5='';
   E.forEach(([a,b])=>{if(!used.has(key(a,b))){g1+=ln(a,b,'');g2+=ln(a,b,'')}});
   h+=`<g stroke="var(--track)" stroke-width="5.6" stroke-linecap="round">${g1}</g><g stroke="var(--groove)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.01 3.4">${g2}</g>`;
+  if(warnE){const [a,b]=warnE;h+=ln(a,b,'stroke="#ff2d2d" stroke-width="5.6" stroke-linecap="round" opacity=".85"')}
   if(hintE){const [a,b]=hintE;h+=ln(a,b,'class="hintl" stroke="var(--lv)" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="1.5 4"')}
   const grow=path.length>lastLen;lastLen=path.length;
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],c=color(i-1),nw=grow&&i===path.length-1?' class="grow" pathLength="1"':'';
@@ -138,8 +140,8 @@ function draw(){
   h+=`<g stroke-width="5.4" stroke-linecap="round">${g4}</g>`;
   h+=`<g stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" transform="translate(-0.45 -1)">${g5}</g>`;
   h+=`<line id="rb" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 2.5" opacity="0"/>`;
-  const vis=new Set(path);
-  P.forEach(([x,y],i)=>{const on=i===cur(),v=vis.has(i);if(i===hintN)h+=`<circle class="pulse" cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--lv)" stroke-width="1.6"/>`;
+  const vis=new Set(path);const odd=P.map((_,i)=>i).filter(i=>adj[i].length%2),starts=odd.length?odd:[];
+  P.forEach(([x,y],i)=>{const on=i===cur(),v=vis.has(i);if(i===hintN||(easy&&!used.size&&i!==cur()&&starts.includes(i)))h+=`<circle class="pulse" cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--lv)" stroke-width="1.6"/>`;
     const r=on?4.8:3.6;
     h+=`<circle cx="${x+.4}" cy="${y+1}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${v?'beadOn':'bead'})" stroke="${on?'#fff':'var(--rim)'}" stroke-width="${on?1.6:.9}"/>`;
     if(on)h+=`<circle class="halo" cx="${x}" cy="${y}" r="6.5" fill="none" stroke="var(--lv)" stroke-width="1.2"/>`});
@@ -149,6 +151,7 @@ function draw(){
 function rubber(){const r=document.getElementById('rb');if(!r)return;if(drag&&ptr&&path.length){const c=P[cur()];r.setAttribute('x1',c[0]);r.setAttribute('y1',c[1]);r.setAttribute('x2',ptr[0]);r.setAttribute('y2',ptr[1]);r.setAttribute('stroke',color(path.length-1));r.setAttribute('opacity','.6')}else r.setAttribute('opacity','0')}
 function pt(e){const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m);return[q.x,q.y]}
 function hit([x,y]){let best=-1,bd=HR*HR;P.forEach(([a,b],i)=>{const d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;best=i}});return best}
+function go(n){if(easy){const u=new Set(used);u.add(key(cur(),n));if(!ok(n,u)){if(!warnE||warnE[1]!==n){warnE=[cur(),n];$('tip').textContent=used.size?'走這條會卡住，換一條試試':'這裡不是起點，從閃爍的點開始';clearTimeout(wt);wt=setTimeout(()=>{warnE=null;draw()},700);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}draw()}return}}step(n)}
 function step(n){used.add(key(cur(),n));path.push(n);hintE=hintN=null;beep(path.length);check();if(used.size<E.length)draw()}
 function undo(){if(path.length>1){const b=path.pop();used.delete(key(cur(),b))}else path=[];hintE=hintN=null;$('tip').textContent='';draw()}
 function check(){
@@ -158,14 +161,15 @@ function check(){
 }
 svg.addEventListener('pointerdown',e=>{
   e.preventDefault();const n=hit(pt(e));if(n<0)return;
-  if(!path.length||(used.size===0&&n!==cur()&&!can(cur(),n))){path=[n];hintE=hintN=null;$('tip').textContent='';beep(0)}
-  else if(n!==cur()&&can(cur(),n))step(n);
+  const okStart=()=>{if(!can(cur(),n))return false;if(!easy)return true;const u=new Set(used);u.add(key(cur(),n));return ok(n,u)};
+  if(!path.length||(used.size===0&&n!==cur()&&!okStart())){path=[n];warnE=null;hintE=hintN=null;$('tip').textContent='';beep(0)}
+  else if(n!==cur()&&can(cur(),n))go(n);
   if(used.size<E.length){drag=true;ptr=pt(e);try{svg.setPointerCapture(e.pointerId)}catch(_){}}
   draw();
 });
 svg.addEventListener('pointermove',e=>{
   if(!drag)return;ptr=pt(e);const n=hit(ptr);
-  if(n>=0&&n!==cur()){if(can(cur(),n))step(n);else if(path.length>1&&n===path[path.length-2])undo()}
+  if(n>=0&&n!==cur()){if(can(cur(),n))go(n);else if(path.length>1&&n===path[path.length-2])undo()}
   rubber();
 });
 const end=()=>{if(drag){drag=false;ptr=null;rubber()}};
@@ -179,6 +183,8 @@ $('hint').onclick=()=>{
   draw();
 };
 $('undo').onclick=undo;
+function setMode(){$('mode').setAttribute('aria-pressed',easy);$('mode').textContent=easy?'簡單模式':'普通模式';try{localStorage.setItem('yibihua-easy',easy?'1':'0')}catch(_){}}
+$('mode').onclick=()=>{easy=!easy;setMode();$('tip').textContent=easy?'簡單模式：會標出起點，也會擋下會卡住的走法':'普通模式：沒有輔助，全靠自己';draw()};setMode();
 $('reset').onclick=()=>load(li);
 function lvls(){$('lvls').innerHTML=LV.map((L,i)=>`<button aria-label="第${i+1}關 ${L.n}" class="${done.includes(i)?'done':''} ${i===li?'on':''}" data-i="${i}">${i+1}</button>`).join('')}
 $('lvls').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)};
