@@ -58,10 +58,10 @@ h1{margin:0;font:900 40px/1.05 "Noto Sans TC",sans-serif;text-shadow:0 3px 0 rgb
 #win button{min-height:52px;width:100%;border-radius:16px;background:var(--lv);color:#fff;font-weight:900;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:6}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-@keyframes pulse{50%{r:7}}
+@keyframes pulse{50%{r:3.6}}
 .grow{stroke-dasharray:1;stroke-dashoffset:1;animation:grow .16s ease-out forwards}@keyframes grow{to{stroke-dashoffset:0}}
 .halo{animation:halo 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes halo{from{opacity:.8;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
-.hintl{animation:march .6s linear infinite}@keyframes march{to{stroke-dashoffset:-5.5}}
+.hintl{animation:march .6s linear infinite}@keyframes march{to{stroke-dashoffset:-3.2}}
 .pulse{animation:pulse .7s ease-in-out infinite}
 </style>
 <div id="win"><div><h2 id="wt">完成！</h2><p id="wp">一筆就畫好了</p><button id="next">下一關 →</button></div></div>
@@ -123,28 +123,28 @@ $('tip').textContent=easy?'從閃爍的點開始，按住拖曳把每條線都�
 const cur=()=>path[path.length-1];
 const can=(a,b)=>adj[a].includes(b)&&!used.has(key(a,b));
 function color(i){return 'hsl('+((i*300/Math.max(E.length-1,1)+(li*37))%360)+' 95% 55%)'}
-const DEFS=`<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="bead" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--card)"/><stop offset="1" style="stop-color:var(--soft)"/></radialGradient><radialGradient id="beadOn" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:var(--lv)"/><stop offset="1" style="stop-color:var(--lv)" stop-opacity=".75"/></radialGradient></defs>`;
+const DEFS=`<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter><radialGradient id="bead" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--card)"/><stop offset="1" style="stop-color:var(--soft)"/></radialGradient><radialGradient id="beadOn" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:var(--lv)"/><stop offset="1" style="stop-color:var(--lv)" stop-opacity=".75"/></radialGradient></defs>`;
 let lastLen=0;
 const ln=(a,b,s)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" ${s}/>`;
 function draw(){
   let h=DEFS,g1='',g2='',g3='',g4='',g5='';
   E.forEach(([a,b])=>{if(!used.has(key(a,b))){g1+=ln(a,b,'');g2+=ln(a,b,'')}});
-  h+=`<g stroke="var(--track)" stroke-width="5.6" stroke-linecap="round">${g1}</g><g stroke="var(--groove)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.01 3.4">${g2}</g>`;
-  if(warnE){const [a,b]=warnE;h+=ln(a,b,'stroke="#ff2d2d" stroke-width="5.6" stroke-linecap="round" opacity=".85"')}
-  if(hintE){const [a,b]=hintE;h+=ln(a,b,'class="hintl" stroke="var(--lv)" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="1.5 4"')}
+  h+=`<g stroke="var(--track)" stroke-width="2" stroke-linecap="round">${g1}</g><g stroke="var(--groove)" stroke-width=".8" stroke-linecap="round" stroke-dasharray="0.01 1.8">${g2}</g>`;
+  if(warnE){const [a,b]=warnE;h+=ln(a,b,'stroke="#ff2d2d" stroke-width="2" stroke-linecap="round" opacity=".85"')}
+  if(hintE){const [a,b]=hintE;h+=ln(a,b,'class="hintl" stroke="var(--lv)" stroke-width="1.9" stroke-linecap="round" stroke-dasharray=".8 2.4"')}
   const grow=path.length>lastLen;lastLen=path.length;
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],c=color(i-1),nw=grow&&i===path.length-1?' class="grow" pathLength="1"':'';
     g3+=ln(a,b,`stroke="${c}"${nw}`);g4+=ln(a,b,`stroke="${c}"${nw}`);g5+=ln(a,b,nw)}
-  h+=`<g stroke="#000" stroke-opacity=".22" stroke-width="6.4" stroke-linecap="round" transform="translate(0.5 1.3)">${g5}</g>`;
-  h+=`<g stroke-width="7" stroke-linecap="round" opacity=".55" filter="url(#glow)">${g3}</g>`;
-  h+=`<g stroke-width="5.4" stroke-linecap="round">${g4}</g>`;
-  h+=`<g stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" transform="translate(-0.45 -1)">${g5}</g>`;
-  h+=`<line id="rb" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 2.5" opacity="0"/>`;
+  h+=`<g stroke="#000" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round" transform="translate(0.2 0.5)">${g5}</g>`;
+  h+=`<g stroke-width="2.8" stroke-linecap="round" opacity=".55" filter="url(#glow)">${g3}</g>`;
+  h+=`<g stroke-width="2" stroke-linecap="round">${g4}</g>`;
+  h+=`<g stroke="#fff" stroke-opacity=".6" stroke-width=".55" stroke-linecap="round" transform="translate(-0.15 -0.38)">${g5}</g>`;
+  h+=`<line id="rb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 2.5" opacity="0"/>`;
   const vis=new Set(path);const odd=P.map((_,i)=>i).filter(i=>adj[i].length%2),starts=odd.length?odd:[];
-  P.forEach(([x,y],i)=>{const on=i===cur(),v=vis.has(i);if(i===hintN||(easy&&!used.size&&i!==cur()&&starts.includes(i)))h+=`<circle class="pulse" cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--lv)" stroke-width="1.6"/>`;
-    const r=on?4.8:3.6;
-    h+=`<circle cx="${x+.4}" cy="${y+1}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${v?'beadOn':'bead'})" stroke="${on?'#fff':'var(--rim)'}" stroke-width="${on?1.6:.9}"/>`;
-    if(on)h+=`<circle class="halo" cx="${x}" cy="${y}" r="6.5" fill="none" stroke="var(--lv)" stroke-width="1.2"/>`});
+  P.forEach(([x,y],i)=>{const on=i===cur(),v=vis.has(i);if(i===hintN||(easy&&!used.size&&i!==cur()&&starts.includes(i)))h+=`<circle class="pulse" cx="${x}" cy="${y}" r="2.6" fill="none" stroke="var(--lv)" stroke-width=".8"/>`;
+    const r=on?2:1.5;
+    h+=`<circle cx="${x+.2}" cy="${y+.45}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${v?'beadOn':'bead'})" stroke="${on?'#fff':'var(--rim)'}" stroke-width="${on?.8:.4}"/>`;
+    if(on)h+=`<circle class="halo" cx="${x}" cy="${y}" r="3" fill="none" stroke="var(--lv)" stroke-width=".6"/>`});
   svg.innerHTML=h;rubber();
   $('count').textContent=used.size+' / '+E.length+' 條線';$('bar').style.width=(used.size/E.length*100)+'%';
 }
