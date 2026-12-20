@@ -75,17 +75,17 @@
         </div>
         <div>
           <span class="font-black text-winter-900 text-sm sm:text-base tracking-tight block leading-none">清州 × 首爾親子冬旅</span>
-          <span class="text-[11px] text-slate-500 font-medium">2大1小・Aero K 可依航空直飛</span>
+          <span class="text-[11px] text-slate-500 font-medium">2大1小・首爾先住 → 清州收尾</span>
         </div>
       </div>
 
       <!-- 桌面版快捷分頁切換 -->
       <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
         <button onclick="switchPlan('4d3n')" class="header-plan-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition" data-plan="4d3n">
-          4天3夜 (1/30–2/2)
+          4天3夜 (首爾2晚→清州1晚)
         </button>
         <button onclick="switchPlan('5d4n')" class="header-plan-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition" data-plan="5d4n">
-          5天4夜 (1/30–2/3)
+          5天4夜 (首爾2晚→清州2晚)
         </button>
       </div>
     </div>
@@ -97,13 +97,13 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative z-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amberwarm-400 text-xs font-bold mb-4">
         <i class="fa-solid fa-calendar-days"></i>
-        預計出發：2027 年 1 月 30 日
+        預計出發：2027 年 1 月 30 日｜Day 1 抵清州直奔首爾
       </div>
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3">
         韓國清州 × 首爾親子冬旅
       </h1>
       <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed mb-7">
-        專為 <strong>「兩大一小」</strong> 打造的冬季滑雪與首爾商圈行程表。包含雙方案一鍵切換、實景照片卡片、以及聚焦 <strong>「機加酒」、「滑雪場」與「交通費完整細項」</strong> 的互動試算表。
+        專為 <strong>「兩大一小」</strong> 打造的冬季行程：Day 1 抵達清州機場後<strong>直接前往首爾先住 2 晚</strong>，最後 1～2 晚再回清州住 <strong>HOTEL YaJa WestGate 西門店</strong>，回程搭機最輕鬆不趕路！
       </p>
 
       <!-- Aero K 航班資訊卡 -->
@@ -118,7 +118,7 @@
             <div class="text-lg sm:text-xl font-black tracking-tight">
               TPE 11:30 <i class="fa-solid fa-arrow-right text-amberwarm-400 text-sm mx-1.5"></i> CJJ 15:00
             </div>
-            <div class="text-[11px] text-slate-300 mt-0.5">桃園國際機場 → 清州國際機場（飛行約 2h 30m）</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">抵達清州後轉 KTX / 巴士直奔首爾入住</div>
           </div>
           <i class="fa-solid fa-plane-departure text-2xl text-amberwarm-400/80 hidden sm:block"></i>
         </div>
@@ -133,7 +133,7 @@
             <div class="text-lg sm:text-xl font-black tracking-tight">
               CJJ 16:10 <i class="fa-solid fa-arrow-right text-emerald-400 text-sm mx-1.5"></i> TPE 17:50
             </div>
-            <div class="text-[11px] text-slate-300 mt-0.5">清州國際機場 → 桃園國際機場（飛行約 2h 40m）</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">清州 YaJa 出發至機場約 30–40 分鐘</div>
           </div>
           <i class="fa-solid fa-plane-arrival text-2xl text-emerald-400/80 hidden sm:block"></i>
         </div>
@@ -144,11 +144,11 @@
   <!-- 主要內容區 -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
-    <!-- 最頂層雙主分頁切換 -->
+    <!-- 最頂層雙主分頁切換（含動態費用範圍） -->
     <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-200 p-2 grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8">
       <button id="btn-4d3n" onclick="switchPlan('4d3n')" class="plan-tab-btn py-4 px-4 sm:px-6 rounded-xl border border-transparent text-left transition flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 block">2027/01/30 - 02/02｜精華緊湊版</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 block">2027/01/30 - 02/02｜首爾2晚 → 清州1晚</span>
           <span class="text-lg sm:text-xl font-black block">4天3夜</span>
           <span id="tab-range-4d3n" class="text-[11px] font-bold text-amberwarm-600 mt-1 block">預估 NT$ 13,500–17,500 / 人</span>
         </div>
@@ -157,7 +157,7 @@
 
       <button id="btn-5d4n" onclick="switchPlan('5d4n')" class="plan-tab-btn py-4 px-4 sm:px-6 rounded-xl border border-transparent text-left transition flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 block">2027/01/30 - 02/03｜悠閒推薦版</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 block">2027/01/30 - 02/03｜首爾2晚 → 清州2晚</span>
           <span class="text-lg sm:text-xl font-black block">5天4夜</span>
           <span id="tab-range-5d4n" class="text-[11px] font-bold text-amberwarm-400 mt-1 block">預估 NT$ 15,200–19,500 / 人</span>
         </div>
@@ -180,78 +180,78 @@
 
   <script>
     // =========================================================
-    // 1. 雙方案完整行程與費用資料（UTF-8 繁體中文＋韓文）
+    // 1. 雙方案完整行程與費用資料（Day 1 直奔首爾，最後 1~2 晚回清州 YaJa）
     // =========================================================
     const PLANS = {
       '4d3n': {
         id: '4d3n',
         title: '4天3夜（2027/01/30 - 02/02｜精華緊湊版）',
-        subtitle: '請假天數最少，一天集中體驗首爾明洞與弘大商圈，同樣玩到芝山滑雪場與已開園的清州生命누리公園雪橇場！',
-        staySummary: '清州 YaJa 西門店 2 晚（1/30、2/1）＋ 首爾市區 1 晚（1/31）',
+        subtitle: 'Day 1 抵達清州機場直奔首爾先住 2 晚，玩滿明洞弘大與芝山滑雪場後，最後 1 晚住清州 YaJa 西門店，回台最從容！',
+        staySummary: '首爾市區連住 2 晚（1/30、1/31）→ 清州 YaJa 西門店 1 晚（2/1）',
         days: [
           {
             day: 'DAY 1｜1/30 (六)',
-            title: '台北 → 清州國際機場 → Hotel YaJa 西門店 → 城安街商圈',
-            stay: '宿：Hotel YaJa WestGate 清州西門店',
-            img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80',
-            fallbackText: 'Hotel YaJa 清州西門店',
+            title: '台北 → 清州國際機場 (RF512) → 直奔首爾入住',
+            stay: '宿：首爾市區（明洞／弘大周邊）',
+            img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
+            fallbackText: '首爾市區抵達入住',
             items: [
-              { time: '11:30', heading: '搭乘 Aero K RF512 直飛清州', desc: '15:00 抵達清州國際機場（CJJ），通關迅速。大廳 CU 超商可買 T-money 卡，搭 747 號急行巴士進市區（約 30–40 分鐘）。' },
-              { time: '16:30', heading: '入住 Hotel YaJa WestGate 清州西門店（호텔 야자 서문）', desc: '2大1小建議訂「家庭房 / 三人房 / 雙床禁菸房」，空間寬敞且避開隨機特惠房（Walking Special）。浴室無乾濕分離，幫孩子洗澡請留意防滑。' },
-              { time: '18:00', heading: '城安街商圈（Seongangil）＆ 五花肉一條街', desc: '步行即可抵達，悠閒逛 Olive Young 與服飾店，晚餐大啖清州必吃的烤五花肉。' }
+              { time: '11:30', heading: '搭乘 Aero K RF512 直飛清州', desc: '15:00 抵達清州國際機場（CJJ），通關迅速。大廳 CU 超商可先買 T-money 卡並加值。' },
+              { time: '15:40', heading: '清州機場 → 五松站轉 KTX 直達首爾站（或高速巴士）', desc: '機場搭巴士或計程車至五松站，轉乘 KTX 至首爾站（車程僅約 50 分鐘），快速又省體力。' },
+              { time: '18:30', heading: '首爾飯店辦理入住 ＆ 周邊晚餐', desc: '放好行李後就在飯店附近吃暖胃排骨湯、醒酒湯或韓式炸雞，早點休息儲備體力。' }
             ]
           },
           {
             day: 'DAY 2｜1/31 (日)',
-            title: '清州 → 芝山滑雪場（Jisan Forest Resort）→ 首爾市區',
-            stay: '宿：首爾明洞或弘大',
-            img: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=900&q=80',
-            fallbackText: '芝山滑雪場 Jisan Resort',
+            title: '首爾經典一日遊：明洞商圈 ＆ 弘大 / 延南洞',
+            stay: '宿：首爾同一間飯店',
+            img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=900&q=80',
+            fallbackText: '明洞與弘大商圈',
             items: [
-              { time: '09:00', heading: '退房北上前往「芝山滑雪場 Jisan Forest Resort」', desc: '位於清州與首爾中間，順路不走回頭路。可搭車或預約包車拉行李前往，滑完直送首爾飯店。' },
-              { time: '10:30', heading: '初學／中級雪道暢玩與親子休息', desc: '雪道分級明確適合初學者；防水手套與護目鏡建議自備。園區內有 7-Eleven、星巴克與 Burger King。' },
-              { time: '17:30', heading: '抵達首爾辦理入住', desc: '晚上可就近吃暖胃排骨湯或韓式炸雞，補足隔天逛首爾的體力。' }
+              { time: '10:00', heading: '明洞商圈（Myeongdong）換匯與美妝採買', desc: '大使館前換錢所換匯，採買藥妝保養品與百貨免稅好物，午餐吃明洞餃子（刀削麵與蒸餃）。' },
+              { time: '14:30', heading: '弘大商圈（Hongik Univ.）＆ 延南洞', desc: '搭地鐵 2 號線至弘大，逛韓系潮牌、拍貼機、看街頭表演，再散步到延南洞咖啡廳休息吃甜點。' },
+              { time: '18:30', heading: '弘大／明洞晚餐與街邊小吃', desc: '享受豬腳小姐、烤肉或街邊黑糖餅、熱魚板湯與雞蛋糕。' }
             ]
           },
           {
             day: 'DAY 3｜2/01 (一)',
-            title: '首爾明洞 → 弘大商圈 → KTX 五松站返回清州',
+            title: '首爾退房 → 芝山滑雪場 → 入住清州 YaJa 西門店',
             stay: '宿：Hotel YaJa WestGate 清州西門店',
-            img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
-            fallbackText: '首爾明洞與弘大商圈',
+            img: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=900&q=80',
+            fallbackText: '芝山滑雪場 Jisan Resort',
             items: [
-              { time: '10:00', heading: '首爾明洞（Myeongdong）採買 ＆ 換匯', desc: '退房寄放行李後前往明洞，大使館前換錢所換匯、採買美妝，午餐吃明洞餃子（刀削麵與蒸餃）。' },
-              { time: '14:00', heading: '首爾弘大（Hongdae / Hongik Univ.）＆ 延南洞', desc: '搭地鐵 2 號線至弘大，逛韓系潮牌、拍貼機，散步到延南洞咖啡廳休息。' },
-              { time: '18:30', heading: '首爾站搭 KTX 至五松站 → 清州 YaJa', desc: 'KTX 車程僅約 50 分鐘，轉乘 747 號巴士或計程車回清州西門店續住，Day 4 不用趕早車。' }
+              { time: '09:00', heading: '退房前往「芝山滑雪場 Jisan Forest Resort」', desc: '剛好位於首爾與清州之間，完全不走回頭路！推薦預約接駁或包車載行李前往。' },
+              { time: '10:30', heading: '初學／中級雪道暢玩與親子休息', desc: '雪道分級明確適合初學者；防水手套與護目鏡建議自備。園區內有 7-Eleven、星巴克與 Burger King。' },
+              { time: '17:30', heading: '南下返回清州，入住 Hotel YaJa WestGate 西門店', desc: '2大1小建議訂禁菸「家庭房 / 三人房」，避開隨機特惠房；晚上步行逛西門市場五花肉一條街吃烤肉。' }
             ]
           },
           {
             day: 'DAY 4｜2/02 (二)',
-            title: '생명누리공원（生命누리公園雪橇場）→ 清州國際機場返台',
+            title: '生命누리公園雪橇場 → 清州市區採買 → 清州機場返台',
             stay: '17:50 返抵台北桃園',
             img: 'https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80',
             fallbackText: '生命누리公園雪橇場',
             items: [
-              { time: '09:30', heading: '생명누리공원（生命누리公園雪橇場）免費玩雪', desc: '已於 2027/01/05 開園！18 歲以下免費入場，非常適合 1/30 出發的親子家庭，距離清州機場極近非常順路（約玩 1.5 小時）。' },
-              { time: '14:00', heading: '抵達清州國際機場報到與退稅', desc: '建議吃飽午餐再進管制區，搭乘 16:10 Aero K RF513，17:50 準時回到台灣！' }
+              { time: '09:30', heading: '생명누리공원（生命누리公園雪橇場）免費玩雪', desc: '已於 2027/01/05 開園！18 歲以下免費入場，距離清州機場非常近；亦可改去城安街商圈 / Homeplus 最後補貨。' },
+              { time: '14:00', heading: '抵達清州國際機場報到與退稅', desc: '建議先吃飽再進管制區，搭乘 16:10 Aero K RF513，17:50 準時返抵台北桃園！' }
             ]
           }
         ],
         coreCosts: [
           { id: 'c_flight', name: 'Aero K 來回機票（2大1小）', note: 'RF512 / RF513 含託運行李估算', unitPrice: 8500, qty: 3 },
-          { id: 'c_yaja', name: 'Hotel YaJa WestGate 清州西門店（2 晚）', note: '1/30、2/1 家庭房／三人禁菸房', unitPrice: 2300, qty: 2 },
-          { id: 'c_seoul', name: '首爾市區住宿（1 晚）', note: '1/31 明洞或弘大親子友善飯店', unitPrice: 4500, qty: 1 }
+          { id: 'c_seoul', name: '首爾市區住宿（2 晚連住）', note: '1/30、1/31 明洞或弘大親子友善飯店', unitPrice: 4500, qty: 2 },
+          { id: 'c_yaja', name: 'Hotel YaJa WestGate 清州西門店（1 晚）', note: '2/1 家庭房／三人禁菸房', unitPrice: 2300, qty: 1 }
         ],
         skiCosts: [
-          { id: 's_jisan', name: '芝山滑雪場（雪具 / 纜車 / 教學 / 接駁估算）', note: '2大1小初級體驗估算', unitPrice: 3500, qty: 3, checked: true },
+          { id: 's_jisan', name: '芝山滑雪場（雪具 / 纜車 / 教學估算）', note: '2大1小初級體驗估算', unitPrice: 3500, qty: 3, checked: true },
           { id: 's_lifenuri', name: '생명누리공원 雪橇場（額外設施選配）', note: '18歲以下免費入場，撈冰魚等選配自費', unitPrice: 0, qty: 1, checked: true }
         ],
         transportCosts: [
-          { id: 't_airport_bus', name: '清州機場 ↔ 清州市區巴士（747號急行巴士）', note: '單程約 NT$50，去回程（3人×2趟）', unitPrice: 50, qty: 6, checked: true },
-          { id: 't_ktx', name: '清州 ↔ 首爾 KTX（五松站 ↔ 首爾站）或高速巴士', note: '單趟估算（3人）', unitPrice: 420, qty: 3, checked: true },
-          { id: 't_osong_bus', name: '五松站 ↔ 清州市區 / 機場（747 巴士或計程車）', note: '轉乘接駁預估', unitPrice: 50, qty: 3, checked: true },
+          { id: 't_cjj_osong', name: '清州機場 → 五松站 / 首爾接駁（巴士或計程車）', note: 'Day 1 抵達清州機場轉乘', unitPrice: 120, qty: 3, checked: true },
+          { id: 't_ktx', name: '五松站 ↔ 首爾站 KTX 來回（或單程）', note: '快速直達首爾市區（約50分鐘）', unitPrice: 420, qty: 3, checked: true },
+          { id: 't_jisan_charter', name: '首爾 ↔ 芝山滑雪場 ↔ 清州 交通/包車', note: '順路載行李不走回頭路估算', unitPrice: 2500, qty: 1, checked: true },
           { id: 't_seoul_metro', name: '首爾市區地鐵 / T-money 卡儲值', note: '市區交通與空卡估算', unitPrice: 400, qty: 3, checked: true },
-          { id: 't_cj_taxi', name: '清州市區短程計程車', note: '往返雪橇場或行李移動備用', unitPrice: 250, qty: 2, checked: true }
+          { id: 't_cj_airport_bus', name: '清州市區 → 清州機場巴士（747號急行巴士）', note: '最後一天去機場（3人）', unitPrice: 50, qty: 3, checked: true }
         ],
         checklist: [
           { title: '防水手套與護目鏡', sub: '芝山滑雪場通常需自備或現場另購' },
@@ -266,38 +266,26 @@
       '5d4n': {
         id: '5d4n',
         title: '5天4夜（2027/01/30 - 02/03｜悠閒推薦版）',
-        subtitle: '親子家庭最推薦的完美步調！明洞與弘大各玩一整天不趕路，玩得更盡興、採買更從容。',
-        staySummary: '清州 YaJa 西門店 2 晚（1/30、2/2）＋ 首爾市區連住 2 晚（1/31、2/1）',
+        subtitle: '親子家庭最推薦的完美步調！Day 1 直奔首爾連住 2 晚不趕路，玩完明洞弘大後回清州住 2 晚，最後兩天超從容。',
+        staySummary: '首爾市區連住 2 晚（1/30、1/31）→ 清州 YaJa 西門店連住 2 晚（2/1、2/2）',
         days: [
           {
             day: 'DAY 1｜1/30 (六)',
-            title: '台北 → 清州國際機場 → Hotel YaJa 西門店 → 城安街商圈',
-            stay: '宿：Hotel YaJa WestGate 清州西門店',
-            img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80',
-            fallbackText: 'Hotel YaJa 清州西門店',
+            title: '台北 → 清州國際機場 (RF512) → 直奔首爾入住',
+            stay: '宿：首爾市區（明洞／弘大周邊）',
+            img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
+            fallbackText: '首爾市區抵達入住',
             items: [
-              { time: '11:30', heading: '搭乘 Aero K RF512 直飛清州', desc: '15:00 抵達清州國際機場（CJJ），通關快速。大廳 CU 超商購買加值 T-money 卡，搭乘 747 號急行巴士直達市區。' },
-              { time: '16:30', heading: '入住 Hotel YaJa WestGate 清州西門店（호텔 야자 서문）', desc: '2大1小訂家庭房 / 三人房 / 雙床禁菸房，避開隨機特惠房；大廳提供免費瓶裝水與咖啡機。' },
-              { time: '18:00', heading: '城安街商圈（Seongangil）＆ 五花肉一條街', desc: '步行逛城安街藥妝服飾，晚上吃烤五花肉，順便逛 Homeplus 補齊零食。' }
+              { time: '11:30', heading: '搭乘 Aero K RF512 直飛清州', desc: '15:00 抵達清州國際機場（CJJ），通關快速。大廳 CU 超商購買加值 T-money 卡。' },
+              { time: '15:40', heading: '轉乘 KTX 至首爾站（五松站轉乘）', desc: '由機場前往五松站搭 KTX 直達首爾站（約 50 分鐘），抵達後前往飯店辦理入住。' },
+              { time: '18:30', heading: '首爾周邊晚餐休息', desc: '享用熱騰騰的韓式料理，早點休息迎接明天的首爾探索之旅。' }
             ]
           },
           {
             day: 'DAY 2｜1/31 (日)',
-            title: '清州 → 芝山滑雪場（Jisan Forest Resort）→ 首爾市區',
-            stay: '宿：首爾明洞或弘大（連住 2 晚）',
-            img: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=900&q=80',
-            fallbackText: '芝山滑雪場 Jisan Resort',
-            items: [
-              { time: '09:00', heading: '退房北上前往「芝山滑雪場 Jisan Forest Resort」', desc: '位於清州與首爾之間，順路不走回頭路。推薦預約接駁或包車直接載行李到雪場再直送首爾飯店。' },
-              { time: '10:30', heading: '全天沉浸式滑雪體驗', desc: '雪道分級明確，適合親子初學與中級玩家；現場餐飲齊全，請自備防水手套與護目鏡。' },
-              { time: '17:30', heading: '晚間抵達首爾入住飯店休息', desc: '連住兩晚不用每天收行李！晚上吃頓熱騰騰的韓式料理放鬆恢復體力。' }
-            ]
-          },
-          {
-            day: 'DAY 3｜2/01 (一)',
-            title: '首爾明洞（Myeongdong）商圈與周邊百貨美食',
+            title: '首爾經典採買：明洞商圈與百貨美食',
             stay: '宿：首爾同一間飯店',
-            img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
+            img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=900&q=80',
             fallbackText: '首爾明洞商圈',
             items: [
               { time: '10:30', heading: '大使館前換錢所 ＆ 明洞商圈漫步', desc: '睡飽後悠閒逛街，一次採買美妝保養品、周邊百貨與免稅店好物。' },
@@ -306,43 +294,56 @@
             ]
           },
           {
-            day: 'DAY 4｜2/02 (二)',
-            title: '首爾弘大（Hongdae）＆ 延南洞 → KTX 返回清州',
+            day: 'DAY 3｜2/01 (一)',
+            title: '弘大 ＆ 延南洞 → 傍晚搭 KTX 返回清州入住',
             stay: '宿：Hotel YaJa WestGate 清州西門店',
-            img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=900&q=80',
-            fallbackText: '首爾弘大商圈',
+            img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80',
+            fallbackText: 'Hotel YaJa 清州西門店',
             items: [
-              { time: '11:00', heading: '弘大商圈（Hongik Univ.）＆ 延南洞咖啡廳', desc: '搭乘地鐵 2 號線至弘大，逛韓系潮牌、拍貼機、看街頭表演，再散步到延南洞享用早午餐與甜點。' },
-              { time: '18:00', heading: '首爾站搭 KTX 前往五松站 → 清州', desc: '車程約 50 分鐘即可抵達五松，轉乘 747 號急行巴士或計程車回清州 YaJa 西門店，最後一晚睡在機場附近最安心！' }
+              { time: '10:30', heading: '弘大商圈（Hongik Univ.）＆ 延南洞咖啡廳', desc: '退房寄放行李後前往弘大，逛韓系潮牌、拍貼機、看街頭表演，再散步到延南洞享用早午餐甜點。' },
+              { time: '18:00', heading: '首爾站搭 KTX 至五松站 → 轉回清州', desc: '車程約 50 分鐘即可抵達五松，轉乘 747 號急行巴士或計程車回清州西門店。' },
+              { time: '19:30', heading: '入住 Hotel YaJa WestGate 清州西門店（연泊 2 晚）', desc: '訂禁菸家庭房／三人房，避開隨機特惠房；大廳提供免費瓶裝水與咖啡機。' }
+            ]
+          },
+          {
+            day: 'DAY 4｜2/02 (二)',
+            title: '清州出發：芝山滑雪場（或生命누리公園雪橇場＋城安街）',
+            stay: '宿：Hotel YaJa WestGate 清州西門店',
+            img: 'https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=900&q=80',
+            fallbackText: '芝山滑雪場 Jisan Resort',
+            items: [
+              { time: '09:00', heading: '芝山滑雪場一日遊（Jisan Forest Resort）', desc: '從清州輕鬆出發，不需拉大行李！雪道分級明確，適合親子初學體驗；記得自備防水手套與護目鏡。' },
+              { time: '16:30', heading: '替代／附加選項：生命누리公園雪橇場 ＆ 城安街', desc: '若不打算去大型雪場，可免費玩生命누리公園雪橇場（2027/01/05 已開園），再逛清州城安街與六街傳統市場。' },
+              { time: '19:00', heading: '晚餐：清州烤五花肉一條街', desc: '就在旅館巷口附近，吃飽就能直接散步回飯店休息。' }
             ]
           },
           {
             day: 'DAY 5｜2/03 (三)',
-            title: '생명누리공원（生命누리公園雪橇場）→ 清州國際機場返台',
+            title: '清州市區最後補貨 → 清州國際機場返台',
             stay: '17:50 返抵台北桃園',
             img: 'https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80',
-            fallbackText: '生命누리公園雪橇場',
+            fallbackText: '清州市區補貨返台',
             items: [
-              { time: '09:30', heading: '생명누리공원（生命누리公園雪橇場）免費玩雪', desc: '已於 2027/01/05 開園，18 歲以下免費入場，距離清州機場極近，適合作為回台前的最後一個親子放電景點。' },
-              { time: '14:00', heading: '抵達清州國際機場報到與退稅', desc: '在市區吃飽後進機場，搭乘 16:10 Aero K RF513，17:50 準時返抵台北桃園！' }
+              { time: '10:00', heading: 'Homeplus / 樂天超市 ＆ 悠閒早午餐', desc: '最後補齊韓國海苔、泡麵、餅乾伴手禮，整理行李免扛大包小包趕地鐵。' },
+              { time: '14:00', heading: '抵達清州國際機場報到與退稅', desc: '在市區吃飽後搭 747 巴士直達機場，搭乘 16:10 Aero K RF513，17:50 準時返抵台北桃園！' }
             ]
           }
         ],
         coreCosts: [
           { id: 'c_flight', name: 'Aero K 來回機票（2大1小）', note: 'RF512 / RF513 含託運行李估算', unitPrice: 8500, qty: 3 },
-          { id: 'c_yaja', name: 'Hotel YaJa WestGate 清州西門店（2 晚）', note: '1/30、2/2 家庭房／三人禁菸房', unitPrice: 2300, qty: 2 },
-          { id: 'c_seoul', name: '首爾市區住宿（2 晚連住）', note: '1/31、2/1 明洞或弘大親子友善飯店', unitPrice: 4500, qty: 2 }
+          { id: 'c_seoul', name: '首爾市區住宿（2 晚連住）', note: '1/30、1/31 明洞或弘大親子友善飯店', unitPrice: 4500, qty: 2 },
+          { id: 'c_yaja', name: 'Hotel YaJa WestGate 清州西門店（2 晚連住）', note: '2/1、2/2 家庭房／三人禁菸房', unitPrice: 2300, qty: 2 }
         ],
         skiCosts: [
-          { id: 's_jisan', name: '芝山滑雪場（雪具 / 纜車 / 教學 / 接駁估算）', note: '2大1小初級體驗估算', unitPrice: 3500, qty: 3, checked: true },
+          { id: 's_jisan', name: '芝山滑雪場（雪具 / 纜車 / 教學估算）', note: '2大1小初級體驗估算', unitPrice: 3500, qty: 3, checked: true },
           { id: 's_lifenuri', name: '생명누리공원 雪橇場（額外設施選配）', note: '18歲以下免費入場，撈冰魚等選配自費', unitPrice: 0, qty: 1, checked: true }
         ],
         transportCosts: [
-          { id: 't_airport_bus', name: '清州機場 ↔ 清州市區巴士（747號急行巴士）', note: '單程約 NT$50，去回程（3人×2趟）', unitPrice: 50, qty: 6, checked: true },
-          { id: 't_ktx', name: '清州 ↔ 首爾 KTX（五松站 ↔ 首爾站）或高速巴士', note: '單趟估算（3人）', unitPrice: 420, qty: 3, checked: true },
-          { id: 't_osong_bus', name: '五松站 ↔ 清州市區 / 機場（747 巴士或計程車）', note: '轉乘接駁預估', unitPrice: 50, qty: 3, checked: true },
+          { id: 't_cjj_osong', name: '清州機場 → 五松站 / 首爾接駁（巴士或計程車）', note: 'Day 1 抵達清州機場轉乘', unitPrice: 120, qty: 3, checked: true },
+          { id: 't_ktx', name: '五松站 ↔ 首爾站 KTX 來回（去＋回）', note: 'Day 1 去首爾、Day 3 回清州（3人×2趟）', unitPrice: 420, qty: 6, checked: true },
+          { id: 't_jisan_charter', name: '清州 ↔ 芝山滑雪場 往返交通 / 包車', note: 'Day 4 不拉行李輕鬆玩估算', unitPrice: 2500, qty: 1, checked: true },
           { id: 't_seoul_metro', name: '首爾市區地鐵 / T-money 卡儲值', note: '市區交通與空卡估算', unitPrice: 500, qty: 3, checked: true },
-          { id: 't_cj_taxi', name: '清州市區短程計程車', note: '往返雪橇場或行李移動備用', unitPrice: 250, qty: 2, checked: true }
+          { id: 't_cj_airport_bus', name: '清州市區 → 清州機場巴士（747號急行巴士）', note: '最後一天去機場（3人）', unitPrice: 50, qty: 3, checked: true }
         ],
         checklist: [
           { title: '防水手套與護目鏡', sub: '芝山滑雪場通常需自備或現場另購' },
@@ -357,7 +358,7 @@
 
     let currentPlanId = '5d4n';
 
-    // 圖片載入失敗時的優雅 SVG 備用圖
+    // 圖片載入失敗時的優雅備用圖
     function getFallbackImg(label) {
       const text = encodeURIComponent(label);
       return `https://placehold.co/900x540/1e293b/fbbf24?text=${text}`;
@@ -459,7 +460,7 @@
       const transportRowsHtml = buildRows(plan.transportCosts, 'transport', true);
 
       // 產生行前檢查清單
-      const checklistHtml = plan.checklist.map((c, idx) => `
+      const checklistHtml = plan.checklist.map(c => `
         <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-amber-50/50 transition">
           <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-slate-900">
           <div>
@@ -491,14 +492,14 @@
           <div class="space-y-5">${daysHtml}</div>
         </section>
 
-        <!-- 2. 互動式預算試算表（移至行程下方，嚴格分為 機加酒 / 滑雪場 / 交通費細項） -->
+        <!-- 2. 互動式預算試算表（行程下方，分為 機加酒 / 滑雪場 / 交通費細項） -->
         <section class="space-y-5">
           <div>
             <h3 class="text-xl sm:text-2xl font-black text-winter-900 flex items-center gap-2">
               <i class="fa-solid fa-calculator text-amberwarm-600"></i>
               互動式費用試算表（2 大 1 小・台幣 TWD）
             </h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">僅包含「機加酒」、「滑雪場」與「交通費細項」（不含餐飲與購物雜支），修改單價或數量即刻重算並同步更新上方分頁費用範圍。</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">僅包含「機加酒」、「滑雪場」與「交通費細項」，修改單價或數量即刻重算並同步更新上方分頁費用範圍。</p>
           </div>
 
           <!-- 區塊 A：主要費用（機加酒） -->
@@ -599,7 +600,7 @@
             </div>
           </div>
 
-          <!-- 未列入價錢範圍之自費項目（新增區塊） -->
+          <!-- 未列入價錢範圍之自費項目 -->
           <div class="bg-amber-50 border border-amber-200/90 rounded-2xl p-5 sm:p-6 shadow-sm">
             <h4 class="text-sm sm:text-base font-black text-amberwarm-700 flex items-center gap-2 mb-3">
               <i class="fa-solid fa-circle-exclamation"></i>
@@ -627,7 +628,7 @@
                 <i class="fa-solid fa-mitten text-amberwarm-600 mt-0.5 shrink-0"></i>
                 <div>
                   <strong class="text-winter-900 block">3. 現場自費雜支</strong>
-                  <span class="text-xs text-slate-600">滑雪防水手套／護目鏡、生命누리公園撈冰魚等小遊戲</span>
+                  <span class="text-xs text-slate-600">滑雪防水手套／護目鏡、生命누리公園內付費小遊戲</span>
                 </div>
               </li>
               <li class="flex items-start gap-2.5 bg-white/80 rounded-xl p-3 border border-amber-200/60">
